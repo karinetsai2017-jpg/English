@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English Quest 5e</title>
+<meta name="claude:search" content="Jeu d’apprentissage de l’anglais pour les élèves de 5e. Vingt étapes avec 200 mots illustrés, phrases de la vie courante, écoute, prononciation et note sur 20 pour débloquer la suite.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef6ff;--card:#fff;--ink:#14264a;--acc:#1f5fe0;--on:#fff;--sun:#ffd23f;--ok:#137a48;--no:#c22f3d;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1830;--card:#19274a;--ink:#eef3ff;--acc:#8fb2ff;--on:#0e1830;--ok:#6fdca0;--no:#ff8d97;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1830;--card:#19274a;--ink:#eef3ff;--acc:#8fb2ff;--on:#0e1830;--ok:#6fdca0;--no:#ff8d97;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Nunito,system-ui,sans-serif}
+main{max-width:40rem;margin:auto;padding:1rem}
+h1{font-size:2rem;margin:.3rem 0}
+button{font:inherit;font-weight:700;border:2px solid var(--acc);border-radius:14px;padding:.6rem 1rem;background:var(--card);color:var(--ink);cursor:pointer}
+button.p{background:var(--acc);color:var(--on)}button:disabled{opacity:.55;cursor:default}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:.7rem}
+.grid button{min-height:6rem}.big{font-size:5rem;line-height:1.2}
+.card{background:var(--card);border-radius:20px;padding:1rem;text-align:center;margin:.8rem 0}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:.6rem 0}
+.ok{color:var(--ok)}.no{color:var(--no)}button.ok,button.no{border-color:currentColor;opacity:1}
+</style></head><body><main id="app"></main>
+<script>
+// titre | mot,traduction,image ; ... | phrase=traduction ; ...
+const DATA=`Bonjour !|hello,bonjour,👋;goodbye,au revoir,🚪;please,s'il te plaît,🙏;thank you,merci,💐;sorry,désolé,😔;yes,oui,✅;no,non,❌;friend,ami,🤝;name,prénom,📛;morning,matin,🌅|Hello, what is your name?=Bonjour, comment t'appelles-tu ?;My name is Alex.=Je m'appelle Alex.;Nice to meet you.=Enchanté.
+La famille|mother,mère,👩;father,père,👨;sister,sœur,👧;brother,frère,👦;baby,bébé,👶;grandmother,grand-mère,👵;grandfather,grand-père,👴;family,famille,👪;dog,chien,🐶;cat,chat,🐱|This is my family.=Voici ma famille.;I have one brother.=J'ai un frère.;Do you have a pet?=As-tu un animal ?
+L'école|book,livre,📕;pen,stylo,🖊️;pencil,crayon,✏️;ruler,règle,📏;bag,sac,🎒;school,école,🏫;teacher,professeur,🧑‍🏫;computer,ordinateur,💻;scissors,ciseaux,✂️;notebook,cahier,📓|Can I borrow your pen?=Je peux emprunter ton stylo ?;I don't understand.=Je ne comprends pas.;Can you repeat, please?=Peux-tu répéter ?
+La maison|house,maison,🏠;bed,lit,🛏️;chair,chaise,🪑;door,porte,🚪;window,fenêtre,🪟;bath,baignoire,🛁;key,clé,🔑;lamp,lampe,💡;sofa,canapé,🛋️;garden,jardin,🏡|Where is my key?=Où est ma clé ?;I am in my bedroom.=Je suis dans ma chambre.;Please close the door.=Ferme la porte, s'il te plaît.
+La nourriture|bread,pain,🍞;cheese,fromage,🧀;egg,œuf,🥚;apple,pomme,🍎;banana,banane,🍌;rice,riz,🍚;chicken,poulet,🍗;fish,poisson,🐟;cake,gâteau,🍰;salad,salade,🥗|I am hungry.=J'ai faim.;I like cheese.=J'aime le fromage.;Can I have some bread?=Puis-je avoir du pain ?
+Les boissons et fruits|water,eau,💧;milk,lait,🥛;juice,jus,🧃;tea,thé,🍵;orange,orange,🍊;strawberry,fraise,🍓;grapes,raisin,🍇;lemon,citron,🍋;pear,poire,🍐;cherry,cerise,🍒|I am thirsty.=J'ai soif.;A glass of water, please.=Un verre d'eau, s'il te plaît.;Do you like juice?=Aimes-tu le jus ?
+Les vêtements|shirt,chemise,👔;dress,robe,👗;trousers,pantalon,👖;shoes,chaussures,👞;socks,chaussettes,🧦;hat,chapeau,👒;coat,manteau,🧥;gloves,gants,🧤;scarf,écharpe,🧣;glasses,lunettes,👓|Put on your coat.=Mets ton manteau.;I am wearing a hat.=Je porte un chapeau.;Where are my shoes?=Où sont mes chaussures ?
+Le corps|head,tête,🙂;eye,œil,👁️;ear,oreille,👂;nose,nez,👃;mouth,bouche,👄;hand,main,✋;foot,pied,🦶;leg,jambe,🦵;tooth,dent,🦷;arm,bras,💪|My head hurts.=J'ai mal à la tête.;I don't feel well.=Je ne me sens pas bien.;Wash your hands.=Lave-toi les mains.
+La météo|sun,soleil,☀️;rain,pluie,🌧️;snow,neige,❄️;wind,vent,🌬️;cloud,nuage,☁️;storm,orage,⛈️;rainbow,arc-en-ciel,🌈;hot,chaud,🥵;cold,froid,🥶;umbrella,parapluie,☂️|What is the weather like?=Quel temps fait-il ?;It is sunny today.=Il fait soleil aujourd'hui.;Take your umbrella.=Prends ton parapluie.
+Les animaux|horse,cheval,🐴;cow,vache,🐮;pig,cochon,🐷;sheep,mouton,🐑;rabbit,lapin,🐰;bird,oiseau,🐦;lion,lion,🦁;monkey,singe,🐵;elephant,éléphant,🐘;bear,ours,🐻|What is your favourite animal?=Quel est ton animal préféré ?;I love horses.=J'adore les chevaux.;Look at that bird!=Regarde cet oiseau !
+La ville|street,rue,🛣️;shop,magasin,🏪;hospital,hôpital,🏥;bank,banque,🏦;church,église,⛪;park,parc,🏞️;cinema,cinéma,🎦;library,bibliothèque,📚;station,gare,🚉;restaurant,restaurant,🍽️|Where is the station?=Où est la gare ?;Turn left, then go straight.=Tourne à gauche puis va tout droit.;It is near the park.=C'est près du parc.
+Les transports|car,voiture,🚗;bus,bus,🚌;train,train,🚆;bike,vélo,🚲;plane,avion,✈️;boat,bateau,⛵;taxi,taxi,🚕;motorbike,moto,🏍️;ticket,billet,🎫;map,carte,🗺️|I go to school by bus.=Je vais à l'école en bus.;A ticket to London, please.=Un billet pour Londres.;The train is late.=Le train est en retard.
+Les sports|football,football,⚽;basketball,basket,🏀;tennis,tennis,🎾;swimming,natation,🏊;running,course,🏃;skiing,ski,⛷️;climbing,escalade,🧗;surfing,surf,🏄;medal,médaille,🏅;team,équipe,👥|What sport do you play?=Quel sport fais-tu ?;I play football on Saturday.=Je joue au foot le samedi.;Our team won!=Notre équipe a gagné !
+Les loisirs|music,musique,🎵;guitar,guitare,🎸;piano,piano,🎹;painting,peinture,🎨;game,jeu,🎲;film,film,🎬;photo,photo,📷;camping,camping,🏕️;party,fête,🎉;present,cadeau,🎁|What do you do in your free time?=Que fais-tu pendant ton temps libre ?;I play the guitar.=Je joue de la guitare.;Would you like to come?=Veux-tu venir ?
+La routine|wake up,se réveiller,⏰;shower,douche,🚿;breakfast,petit-déjeuner,🥣;toothbrush,brosse à dents,🪥;study,étudier,📖;lunch,déjeuner,🥪;homework,devoirs,📝;dinner,dîner,🍲;read,lire,👓;sleep,dormir,😴|I wake up at seven.=Je me réveille à sept heures.;I do my homework.=Je fais mes devoirs.;Good night, sleep well.=Bonne nuit.
+Les émotions|happy,heureux,😀;sad,triste,😢;angry,en colère,😠;scared,effrayé,😨;tired,fatigué,🥱;surprised,surpris,😲;bored,ennuyé,😑;proud,fier,😌;shy,timide,☺️;sick,malade,🤒|How are you today?=Comment vas-tu ?;I am very happy.=Je suis très heureux.;Don't worry.=Ne t'inquiète pas.
+La nature|tree,arbre,🌳;flower,fleur,🌸;mountain,montagne,⛰️;sea,mer,🌊;beach,plage,🏖️;forest,forêt,🌲;moon,lune,🌙;star,étoile,⭐;fire,feu,🔥;leaf,feuille,🍃|Let's go to the beach.=Allons à la plage.;The sea is beautiful.=La mer est belle.;Look at the stars.=Regarde les étoiles.
+Les métiers|doctor,médecin,🧑‍⚕️;cook,cuisinier,🧑‍🍳;farmer,agriculteur,🧑‍🌾;firefighter,pompier,🧑‍🚒;police officer,policier,👮;pilot,pilote,🧑‍✈️;singer,chanteur,🧑‍🎤;scientist,scientifique,🧑‍🔬;mechanic,mécanicien,🧑‍🔧;artist,artiste,🧑‍🎨|What do you want to be?=Que veux-tu devenir ?;I want to be a pilot.=Je veux être pilote.;My mum is a doctor.=Ma mère est médecin.
+Les courses|money,argent,💶;coin,pièce,🪙;card,carte bancaire,💳;basket,panier,🧺;trolley,chariot,🛒;price,prix,🏷️;receipt,ticket de caisse,🧾;bottle,bouteille,🍾;box,boîte,📦;shopping bags,sacs de courses,🛍️|How much is it?=Combien ça coûte ?;It is five euros.=C'est cinq euros.;Can I pay by card?=Je peux payer par carte ?
+Les voyages|suitcase,valise,🧳;passport,passeport,🛂;hotel,hôtel,🏨;airport,aéroport,🛫;island,île,🏝️;castle,château,🏰;bridge,pont,🌉;world,monde,🌍;tent,tente,⛺;postcard,carte postale,💌|Where are you from?=D'où viens-tu ?;I am from France.=Je viens de France.;Can you help me, please?=Pouvez-vous m'aider ?`.split("\n").map(l=>{const[t,w,p]=l.split("|");return{t,w:w.split(";").map(x=>x.split(",")),p:p.split(";").map(x=>x.split("="))}});
+
+const app=document.getElementById("app"),KEY="eq5";
+let notes={};try{notes=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function el(tag,txt,cls,fn){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;if(fn)e.onclick=fn;return e}
+function screen(...n){app.replaceChildren(...n);scrollTo(0,0)}
+function row(...n){const r=el("div","","row");r.append(...n);return r}
+function box(...n){const r=el("div","","card");r.append(...n);return r}
+const back=()=>el("button","Retour aux étapes","",home);
+
+function home(){
+ const g=el("div","","grid");
+ DATA.forEach((s,i)=>{const open=i==0||notes[i-1]>=14;
+  const b=el("button",`${open?s.w[0][2]:"🔒"} ${i+1}. ${s.t}${notes[i]!=null?" : "+notes[i]+"/20":""}`,"",()=>learn(i,0));
+  b.disabled=!open;g.append(b)});
+ const done=DATA.filter((_,i)=>notes[i]>=14).length;
+ screen(el("h1","English Quest 5e"),el("p",`Apprends les mots, parle, et obtiens au moins 14/20 pour ouvrir l’étape suivante. Étapes réussies : ${done}/20.`),g);
+}
+function learn(i,n){
+ const s=DATA[i],[en,fr,pic]=s.w[n];
+ screen(back(),el("h1",s.t),
+  box(el("div",pic,"big"),el("h1",en),el("p",fr),el("button","🔊 Écouter","p",()=>say(en))),
+  el("p",`Mot ${n+1} sur ${s.w.length}. Écoute puis répète à voix haute.`),
+  row(...(n?[el("button","Précédent","",()=>learn(i,n-1))]:[]),
+   el("button",n<9?"Mot suivant":"Voir les phrases","p",()=>n<9?learn(i,n+1):phrases(i))));
+}
+function phrases(i){
+ screen(back(),el("h1","Les phrases"),
+  ...DATA[i].p.map(([en,fr])=>box(el("h2",en),el("p",fr),el("button","🔊 Écouter","",()=>say(en)))),
+  row(el("button","Revoir les mots","",()=>learn(i,0)),el("button","Passer le test","p",()=>start(i))));
+}
+function start(i){
+ const s=DATA[i];
+ const q=[...mix(s.w).map((w,k)=>({w,listen:k%2==1})),...s.p.map(p=>({p}))];
+ ask(i,q,0,0);
+}
+function ask(i,q,n,pts){
+ if(n==q.length)return end(i,Math.round(pts/q.length*20));
+ const c=q[n],head=el("p",`Question ${n+1} sur ${q.length}`),msg=el("h2");msg.setAttribute("aria-live","polite");
+ const next=ok=>el("button","Continuer","p",()=>ask(i,q,n+1,pts+(ok?1:0)));
+ if(c.w){
+  const[en,,pic]=c.w,foot=row();
+  const opts=mix([c.w,...mix(DATA[i].w.filter(w=>w!==c.w)).slice(0,3)]);
+  const btns=opts.map(o=>el("button",c.listen?o[2]+" "+o[1]:o[0],"",()=>{
+   const ok=o===c.w;btns.forEach((b,k)=>{b.disabled=true;if(opts[k]===c.w)b.className="ok"});
+   if(!ok)btns[opts.indexOf(o)].className="no";
+   msg.textContent=ok?"Bravo !":"La réponse : "+en;msg.className=ok?"ok":"no";say(en);foot.append(next(ok))}));
+  const g=el("div","","grid");g.append(...btns);
+  screen(back(),head,c.listen?box(el("p","Écoute. Quel est ce mot ?"),el("button","🔊 Écouter","p",()=>say(en))):box(el("div",pic,"big"),el("p","Comment dit-on en anglais ?")),g,msg,foot);
+  if(c.listen)say(en);
+ }else oral(c.p,head,msg,next);
+}
+function oral([en,fr],head,msg,next){
+ const foot=row(),ctr=row();let finished=false;
+ const finish=(ok,text)=>{if(finished)return;finished=true;msg.textContent=text;msg.className=ok?"ok":"no";ctr.querySelectorAll("button").forEach(b=>b.disabled=true);foot.append(next(ok))};
+ const self=()=>{ctr.replaceChildren(el("p","Dis la phrase à voix haute, puis note-toi honnêtement."),
+  el("button","🔊 Modèle","",()=>say(en)),el("button","J’ai bien dit","p",()=>finish(true,"Bravo !")),el("button","À retravailler","",()=>finish(false,"Continue à t’entraîner.")))};
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ let tries=0;
+ const mic=el("button","🎤 Parler","p",()=>{try{
+   const r=new R();r.lang="en-GB";mic.disabled=true;msg.textContent="Je t’écoute…";msg.className="";
+   const norm=t=>t.toLowerCase().replace(/[^a-z0-9 ]/g,"").split(" ");
+   r.onresult=e=>{const heard=e.results[0][0].transcript,h=norm(heard),w=norm(en);
+    if(w.filter(x=>h.includes(x)).length/w.length>=.6)finish(true,"Bravo ! J’ai entendu : "+heard);
+    else if(++tries>=3)self();else msg.textContent="J’ai entendu : "+heard+". Essaie encore."};
+   r.onerror=()=>{msg.textContent="Micro indisponible.";self()};
+   r.onend=()=>{mic.disabled=finished};r.start();
+  }catch(e){self()}});
+ if(R)ctr.append(el("button","🔊 Modèle","",()=>say(en)),mic,el("button","Sans micro","",self));else self();
+ screen(back(),head,box(el("h2",en),el("p",fr)),ctr,msg,foot);
+}
+function end(i,note){
+ notes[i]=Math.max(note,notes[i]||0);try{localStorage.setItem(KEY,JSON.stringify(notes))}catch(e){}
+ const ok=note>=14;
+ screen(box(el("div",ok?"🏆":"💪","big"),el("h1",note+"/20"),el("p",ok?(i<19?"Étape réussie, la suivante est ouverte.":"Tu as terminé le jeu !"):"Il faut 14/20. Revois les mots et réessaie.")),
+  row(back(),ok&&i<19?el("button","Étape suivante","p",()=>learn(i+1,0)):el("button","Revoir les mots","p",()=>learn(i,0))));
+}
+home();
+</script></body></html>
