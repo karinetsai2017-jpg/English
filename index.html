@@ -22,28 +22,28 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
 </style></head><body><main id="app"></main>
 <script>
 // titre | mot,traduction,image ; ... | phrase=traduction ; ...
-const DATA=`Bonjour !|hello,bonjour,👋;goodbye,au revoir,🚪;please,s'il te plaît,🙏;thank you,merci,💐;sorry,désolé,😔;yes,oui,✅;no,non,❌;friend,ami,🤝;name,prénom,📛;morning,matin,🌅|Hello, what is your name?=Bonjour, comment t'appelles-tu ?;My name is Alex.=Je m'appelle Alex.;Nice to meet you.=Enchanté.
-La famille|mother,mère,👩;father,père,👨;sister,sœur,👧;brother,frère,👦;baby,bébé,👶;grandmother,grand-mère,👵;grandfather,grand-père,👴;family,famille,👪;dog,chien,🐶;cat,chat,🐱|This is my family.=Voici ma famille.;I have one brother.=J'ai un frère.;Do you have a pet?=As-tu un animal ?
-L'école|book,livre,📕;pen,stylo,🖊️;pencil,crayon,✏️;ruler,règle,📏;bag,sac,🎒;school,école,🏫;teacher,professeur,🧑‍🏫;computer,ordinateur,💻;scissors,ciseaux,✂️;notebook,cahier,📓|Can I borrow your pen?=Je peux emprunter ton stylo ?;I don't understand.=Je ne comprends pas.;Can you repeat, please?=Peux-tu répéter ?
-La maison|house,maison,🏠;bed,lit,🛏️;chair,chaise,🪑;door,porte,🚪;window,fenêtre,🪟;bath,baignoire,🛁;key,clé,🔑;lamp,lampe,💡;sofa,canapé,🛋️;garden,jardin,🏡|Where is my key?=Où est ma clé ?;I am in my bedroom.=Je suis dans ma chambre.;Please close the door.=Ferme la porte, s'il te plaît.
-La nourriture|bread,pain,🍞;cheese,fromage,🧀;egg,œuf,🥚;apple,pomme,🍎;banana,banane,🍌;rice,riz,🍚;chicken,poulet,🍗;fish,poisson,🐟;cake,gâteau,🍰;salad,salade,🥗|I am hungry.=J'ai faim.;I like cheese.=J'aime le fromage.;Can I have some bread?=Puis-je avoir du pain ?
-Les boissons et fruits|water,eau,💧;milk,lait,🥛;juice,jus,🧃;tea,thé,🍵;orange,orange,🍊;strawberry,fraise,🍓;grapes,raisin,🍇;lemon,citron,🍋;pear,poire,🍐;cherry,cerise,🍒|I am thirsty.=J'ai soif.;A glass of water, please.=Un verre d'eau, s'il te plaît.;Do you like juice?=Aimes-tu le jus ?
-Les vêtements|shirt,chemise,👔;dress,robe,👗;trousers,pantalon,👖;shoes,chaussures,👞;socks,chaussettes,🧦;hat,chapeau,👒;coat,manteau,🧥;gloves,gants,🧤;scarf,écharpe,🧣;glasses,lunettes,👓|Put on your coat.=Mets ton manteau.;I am wearing a hat.=Je porte un chapeau.;Where are my shoes?=Où sont mes chaussures ?
-Le corps|head,tête,🙂;eye,œil,👁️;ear,oreille,👂;nose,nez,👃;mouth,bouche,👄;hand,main,✋;foot,pied,🦶;leg,jambe,🦵;tooth,dent,🦷;arm,bras,💪|My head hurts.=J'ai mal à la tête.;I don't feel well.=Je ne me sens pas bien.;Wash your hands.=Lave-toi les mains.
-La météo|sun,soleil,☀️;rain,pluie,🌧️;snow,neige,❄️;wind,vent,🌬️;cloud,nuage,☁️;storm,orage,⛈️;rainbow,arc-en-ciel,🌈;hot,chaud,🥵;cold,froid,🥶;umbrella,parapluie,☂️|What is the weather like?=Quel temps fait-il ?;It is sunny today.=Il fait soleil aujourd'hui.;Take your umbrella.=Prends ton parapluie.
-Les animaux|horse,cheval,🐴;cow,vache,🐮;pig,cochon,🐷;sheep,mouton,🐑;rabbit,lapin,🐰;bird,oiseau,🐦;lion,lion,🦁;monkey,singe,🐵;elephant,éléphant,🐘;bear,ours,🐻|What is your favourite animal?=Quel est ton animal préféré ?;I love horses.=J'adore les chevaux.;Look at that bird!=Regarde cet oiseau !
-La ville|street,rue,🛣️;shop,magasin,🏪;hospital,hôpital,🏥;bank,banque,🏦;church,église,⛪;park,parc,🏞️;cinema,cinéma,🎦;library,bibliothèque,📚;station,gare,🚉;restaurant,restaurant,🍽️|Where is the station?=Où est la gare ?;Turn left, then go straight.=Tourne à gauche puis va tout droit.;It is near the park.=C'est près du parc.
-Les transports|car,voiture,🚗;bus,bus,🚌;train,train,🚆;bike,vélo,🚲;plane,avion,✈️;boat,bateau,⛵;taxi,taxi,🚕;motorbike,moto,🏍️;ticket,billet,🎫;map,carte,🗺️|I go to school by bus.=Je vais à l'école en bus.;A ticket to London, please.=Un billet pour Londres.;The train is late.=Le train est en retard.
-Les sports|football,football,⚽;basketball,basket,🏀;tennis,tennis,🎾;swimming,natation,🏊;running,course,🏃;skiing,ski,⛷️;climbing,escalade,🧗;surfing,surf,🏄;medal,médaille,🏅;team,équipe,👥|What sport do you play?=Quel sport fais-tu ?;I play football on Saturday.=Je joue au foot le samedi.;Our team won!=Notre équipe a gagné !
-Les loisirs|music,musique,🎵;guitar,guitare,🎸;piano,piano,🎹;painting,peinture,🎨;game,jeu,🎲;film,film,🎬;photo,photo,📷;camping,camping,🏕️;party,fête,🎉;present,cadeau,🎁|What do you do in your free time?=Que fais-tu pendant ton temps libre ?;I play the guitar.=Je joue de la guitare.;Would you like to come?=Veux-tu venir ?
-La routine|wake up,se réveiller,⏰;shower,douche,🚿;breakfast,petit-déjeuner,🥣;toothbrush,brosse à dents,🪥;study,étudier,📖;lunch,déjeuner,🥪;homework,devoirs,📝;dinner,dîner,🍲;read,lire,👓;sleep,dormir,😴|I wake up at seven.=Je me réveille à sept heures.;I do my homework.=Je fais mes devoirs.;Good night, sleep well.=Bonne nuit.
-Les émotions|happy,heureux,😀;sad,triste,😢;angry,en colère,😠;scared,effrayé,😨;tired,fatigué,🥱;surprised,surpris,😲;bored,ennuyé,😑;proud,fier,😌;shy,timide,☺️;sick,malade,🤒|How are you today?=Comment vas-tu ?;I am very happy.=Je suis très heureux.;Don't worry.=Ne t'inquiète pas.
-La nature|tree,arbre,🌳;flower,fleur,🌸;mountain,montagne,⛰️;sea,mer,🌊;beach,plage,🏖️;forest,forêt,🌲;moon,lune,🌙;star,étoile,⭐;fire,feu,🔥;leaf,feuille,🍃|Let's go to the beach.=Allons à la plage.;The sea is beautiful.=La mer est belle.;Look at the stars.=Regarde les étoiles.
-Les métiers|doctor,médecin,🧑‍⚕️;cook,cuisinier,🧑‍🍳;farmer,agriculteur,🧑‍🌾;firefighter,pompier,🧑‍🚒;police officer,policier,👮;pilot,pilote,🧑‍✈️;singer,chanteur,🧑‍🎤;scientist,scientifique,🧑‍🔬;mechanic,mécanicien,🧑‍🔧;artist,artiste,🧑‍🎨|What do you want to be?=Que veux-tu devenir ?;I want to be a pilot.=Je veux être pilote.;My mum is a doctor.=Ma mère est médecin.
-Les courses|money,argent,💶;coin,pièce,🪙;card,carte bancaire,💳;basket,panier,🧺;trolley,chariot,🛒;price,prix,🏷️;receipt,ticket de caisse,🧾;bottle,bouteille,🍾;box,boîte,📦;shopping bags,sacs de courses,🛍️|How much is it?=Combien ça coûte ?;It is five euros.=C'est cinq euros.;Can I pay by card?=Je peux payer par carte ?
-Les voyages|suitcase,valise,🧳;passport,passeport,🛂;hotel,hôtel,🏨;airport,aéroport,🛫;island,île,🏝️;castle,château,🏰;bridge,pont,🌉;world,monde,🌍;tent,tente,⛺;postcard,carte postale,💌|Where are you from?=D'où viens-tu ?;I am from France.=Je viens de France.;Can you help me, please?=Pouvez-vous m'aider ?`.split("\n").map(l=>{const[t,w,p]=l.split("|");return{t,w:w.split(";").map(x=>x.split(",")),p:p.split(";").map(x=>x.split("="))}});
+const DATA=`Au réveil|alarm clock,réveil,⏰;pillow,oreiller,🛌;blanket,couverture,🧶;towel,serviette,🧖;soap,savon,🧼;mirror,miroir,🪞;hairbrush,brosse à cheveux,💇;toothpaste,dentifrice,🪥;get dressed,s'habiller,👕;hurry up,se dépêcher,🏃|I usually get up before my sister.=D'habitude, je me lève avant ma sœur.;Hurry up, or we will be late!=Dépêche-toi, sinon on sera en retard !;Have you brushed your teeth yet?=Tu t'es déjà brossé les dents ?
+La cuisine|fork,fourchette,🍴;knife,couteau,🔪;spoon,cuillère,🥄;plate,assiette,🍽️;frying pan,poêle,🍳;fridge,réfrigérateur,🧊;oven,four,♨️;kettle,bouilloire,🫖;sink,évier,🚰;bin,poubelle,🗑️|Could you set the table, please?=Peux-tu mettre la table ?;Put the milk back in the fridge.=Remets le lait au frigo.;Whose turn is it to wash up?=C'est à qui de faire la vaisselle ?
+Le ménage|broom,balai,🧹;bucket,seau,🪣;sponge,éponge,🧽;washing machine,lave-linge,🧺;iron,fer à repasser,👔;tidy up,ranger,🗄️;sweep,balayer,🍂;dust,poussière,🌫️;rubbish,déchets,🚮;chores,tâches ménagères,📋|I have to tidy up my room.=Je dois ranger ma chambre.;Can you take out the rubbish?=Peux-tu sortir les poubelles ?;I never iron my clothes.=Je ne repasse jamais mes habits.
+Le petit-déjeuner|butter,beurre,🧈;jam,confiture,🍓;honey,miel,🍯;cereal,céréales,🥣;pancake,crêpe,🥞;flour,farine,🌾;sugar,sucre,🍬;salt,sel,🧂;yoghurt,yaourt,🍦;toast,pain grillé,🍞|Would you like some more toast?=Veux-tu encore du pain grillé ?;There is no sugar left.=Il ne reste plus de sucre.;I would rather have cereal.=Je préférerais des céréales.
+Les légumes|carrot,carotte,🥕;potato,pomme de terre,🥔;onion,oignon,🧅;garlic,ail,🧄;cucumber,concombre,🥒;mushroom,champignon,🍄;lettuce,laitue,🥬;pepper,poivron,🫑;peas,petits pois,🫛;sweetcorn,maïs,🌽|Eating vegetables is good for you.=Manger des légumes est bon pour toi.;I can't stand onions.=Je ne supporte pas les oignons.;How many potatoes do we need?=Combien de pommes de terre faut-il ?
+Au collège|timetable,emploi du temps,🗓️;break,récréation,🔔;canteen,cantine,🍱;glue,colle,🧴;rubber,gomme,🧽;sharpener,taille-crayon,✏️;board,tableau,🖼️;mark,note,💯;headteacher,principal,🧑‍💼;playground,cour,🛝|What time does the lesson start?=À quelle heure commence le cours ?;I got a good mark in maths.=J'ai eu une bonne note en maths.;May I go to the toilet, please?=Puis-je aller aux toilettes ?
+Les matières|history,histoire,🏺;geography,géographie,🗺️;science,sciences,🔬;maths,mathématiques,➗;art,arts plastiques,🎨;PE,sport,🤸;language,langue,🗣️;lesson,leçon,🧑‍🏫;exam,examen,📝;subject,matière,📚|My favourite subject is science.=Ma matière préférée est les sciences.;We have an exam next week.=Nous avons un examen la semaine prochaine.;Geography is easier than maths.=La géographie est plus facile que les maths.
+La santé|fever,fièvre,🌡️;cough,toux,😷;cold,rhume,🤧;headache,mal de tête,🤕;medicine,médicament,💊;plaster,pansement,🩹;injury,blessure,🩼;dentist,dentiste,🦷;nurse,infirmier,🧑‍⚕️;rest,se reposer,😌|I have had a headache since this morning.=J'ai mal à la tête depuis ce matin.;You should see a doctor.=Tu devrais voir un médecin.;I hope you get better soon.=J'espère que tu iras vite mieux.
+Le corps|shoulder,épaule,🤷;knee,genou,🦵;elbow,coude,💪;wrist,poignet,⌚;finger,doigt,☝️;thumb,pouce,👍;back,dos,🔙;neck,cou,🧣;stomach,ventre,🤢;ankle,cheville,🦶|I fell and hurt my knee.=Je suis tombé et je me suis fait mal au genou.;My back hurts when I bend.=J'ai mal au dos quand je me penche.;Have you broken your wrist?=Tu t'es cassé le poignet ?
+En ville|pavement,trottoir,🚶;crossroads,carrefour,✖️;traffic lights,feux tricolores,🚦;roundabout,rond-point,🔄;bakery,boulangerie,🥖;chemist,pharmacie,⚕️;butcher,boucher,🥩;post office,poste,🏤;town hall,mairie,🏛️;car park,parking,🅿️|Could you tell me the way to the bakery?=Pouvez-vous m'indiquer la boulangerie ?;Take the second street on your right.=Prenez la deuxième rue à droite.;It is opposite the post office.=C'est en face de la poste.
+Les trajets|journey,trajet,🧭;platform,quai,🚉;timetable board,tableau des horaires,🕒;helmet,casque,⛑️;wheel,roue,🛞;petrol,essence,⛽;traffic jam,embouteillage,🚗;seatbelt,ceinture de sécurité,💺;delay,retard,⏳;underground,métro,🚇|How long does the journey take?=Combien de temps dure le trajet ?;We were stuck in a traffic jam.=Nous étions coincés dans les bouchons.;Don't forget to fasten your seatbelt.=N'oublie pas d'attacher ta ceinture.
+Le numérique|screen,écran,🖥️;keyboard,clavier,⌨️;mouse,souris,🖱️;charger,chargeur,🔌;battery,batterie,🔋;headphones,casque audio,🎧;password,mot de passe,🔑;download,télécharger,📥;send,envoyer,📤;search,chercher,🔍|My battery is almost flat.=Ma batterie est presque vide.;Never share your password.=Ne partage jamais ton mot de passe.;Could you send me the photos?=Peux-tu m'envoyer les photos ?
+La météo|fog,brouillard,🌫️;thunder,tonnerre,🌩️;lightning,éclair,⚡;frost,givre,❄️;puddle,flaque,💦;heatwave,canicule,🔥;mild,doux,🌤️;freezing,glacial,🥶;forecast,prévisions,📺;season,saison,🍁|It was raining when I left home.=Il pleuvait quand je suis parti.;According to the forecast, it will snow.=Selon la météo, il va neiger.;It is much warmer than yesterday.=Il fait bien plus chaud qu'hier.
+Le jardin|grass,herbe,🌱;hedge,haie,🌳;soil,terre,🪴;seed,graine,🌰;watering can,arrosoir,🚿;shovel,pelle,⛏️;ladder,échelle,🪜;bee,abeille,🐝;snail,escargot,🐌;spider,araignée,🕷️|Have you watered the plants?=As-tu arrosé les plantes ?;Be careful, there is a bee!=Attention, il y a une abeille !;We are going to plant some seeds.=Nous allons planter des graines.
+Le caractère|kind,gentil,🤗;selfish,égoïste,🙅;lazy,paresseux,🦥;brave,courageux,🦸;funny,drôle,😂;rude,impoli,😤;clever,intelligent,🧠;helpful,serviable,🤝;stubborn,têtu,🐐;generous,généreux,🎁|She is the kindest person I know.=C'est la personne la plus gentille que je connaisse.;Don't be so lazy!=Ne sois pas si paresseux !;He is too shy to speak.=Il est trop timide pour parler.
+Les sentiments|worried,inquiet,😟;excited,enthousiaste,🤩;disappointed,déçu,😞;jealous,jaloux,😒;relieved,soulagé,😮‍💨;confused,perdu,😕;embarrassed,gêné,😳;lonely,seul,🧍;grateful,reconnaissant,🙏;annoyed,agacé,🙄|I am looking forward to the holidays.=J'ai hâte d'être en vacances.;What are you worried about?=Qu'est-ce qui t'inquiète ?;I was disappointed with the result.=J'ai été déçu du résultat.
+Les magasins|change,monnaie,🪙;wallet,portefeuille,👛;size,taille,📏;fitting room,cabine d'essayage,🚪;sales,soldes,🏷️;cheap,bon marché,💶;expensive,cher,💎;queue,file d'attente,👥;customer,client,🛍️;refund,remboursement,💸|May I try these trousers on?=Puis-je essayer ce pantalon ?;Do you have it in a smaller size?=L'avez-vous en plus petit ?;It is too expensive for me.=C'est trop cher pour moi.
+Les invitations|birthday,anniversaire,🎂;guest,invité,🧑‍🤝‍🧑;candle,bougie,🕯️;balloon,ballon,🎈;neighbour,voisin,🏘️;cousin,cousin,🧒;invite,inviter,💌;celebrate,fêter,🥳;share,partager,🍰;borrow,emprunter,📗|Would you like to come to my party?=Veux-tu venir à ma fête ?;I'm sorry, I can't make it.=Désolé, je ne pourrai pas venir.;What shall we bring?=Qu'est-ce qu'on apporte ?
+Les vacances|luggage,bagages,🧳;sleeping bag,sac de couchage,🛌;sunscreen,crème solaire,🧴;swimsuit,maillot de bain,🩱;sand,sable,🏖️;shell,coquillage,🐚;hike,randonnée,🥾;torch,lampe torche,🔦;abroad,à l'étranger,🌍;book a room,réserver une chambre,🏨|Have you ever been abroad?=Es-tu déjà allé à l'étranger ?;We stayed there for two weeks.=Nous y sommes restés deux semaines.;I will send you a postcard.=Je t'enverrai une carte postale.
+La planète|recycle,recycler,♻️;waste,gaspiller,🚯;pollution,pollution,🏭;save energy,économiser l'énergie,💡;river,rivière,🏞️;wildlife,faune sauvage,🦊;protect,protéger,🛡️;glass,verre,🫙;paper,papier,📄;earth,terre (planète),🌎|We must protect wildlife.=Nous devons protéger la faune sauvage.;Turn off the light when you leave.=Éteins la lumière en partant.;If we recycle, we will waste less.=Si nous recyclons, nous gaspillerons moins.`.split("\n").map(l=>{const[t,w,p]=l.split("|");return{t,w:w.split(";").map(x=>x.split(",")),p:p.split(";").map(x=>x.split("="))}});
 
-const app=document.getElementById("app"),KEY="eq5";
+const app=document.getElementById("app"),KEY="eq5-v2";
 let notes={};try{notes=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
@@ -76,7 +76,7 @@ function phrases(i){
 }
 function start(i){
  const s=DATA[i];
- const q=[...mix(s.w).map((w,k)=>({w,listen:k%2==1})),...s.p.map(p=>({p}))];
+ const q=[...mix(s.w).map((w,k)=>({w,type:k%3})),...s.p.map(p=>({p}))];
  ask(i,q,0,0);
 }
 function ask(i,q,n,pts){
@@ -84,15 +84,23 @@ function ask(i,q,n,pts){
  const c=q[n],head=el("p",`Question ${n+1} sur ${q.length}`),msg=el("h2");msg.setAttribute("aria-live","polite");
  const next=ok=>el("button","Continuer","p",()=>ask(i,q,n+1,pts+(ok?1:0)));
  if(c.w){
-  const[en,,pic]=c.w,foot=row();
-  const opts=mix([c.w,...mix(DATA[i].w.filter(w=>w!==c.w)).slice(0,3)]);
-  const btns=opts.map(o=>el("button",c.listen?o[2]+" "+o[1]:o[0],"",()=>{
+  const[en,fr,pic]=c.w,foot=row();
+  if(c.type==2){
+   const inp=el("input");inp.setAttribute("aria-label","Ta réponse en anglais");inp.autocomplete="off";inp.autocapitalize="off";inp.spellcheck=false;inp.style.cssText="font:inherit;padding:.6rem;width:100%;border-radius:12px";
+   const norm=t=>t.trim().toLowerCase().replace(/’/g,"'").replace(/^to /,"").replace(/\s+/g," ");
+   const btn=el("button","Valider","p",()=>{if(!inp.value.trim())return;const ok=norm(inp.value)==norm(en);inp.disabled=btn.disabled=true;
+    msg.textContent=ok?"Bravo !":"La réponse : "+en;msg.className=ok?"ok":"no";say(en);foot.append(next(ok))});
+   inp.onkeydown=e=>{if(e.key=="Enter"&&!btn.disabled){e.preventDefault();btn.click()}};
+   return screen(back(),head,box(el("div",pic,"big"),el("h2",fr),el("p","Écris le mot en anglais."),inp,row(btn)),msg,foot);
+  }
+  const opts=mix([c.w,...mix(DATA[i].w.filter(w=>w!==c.w)).slice(0,5)]);
+  const btns=opts.map(o=>el("button",c.type==1?o[1]:o[0],"",()=>{
    const ok=o===c.w;btns.forEach((b,k)=>{b.disabled=true;if(opts[k]===c.w)b.className="ok"});
    if(!ok)btns[opts.indexOf(o)].className="no";
    msg.textContent=ok?"Bravo !":"La réponse : "+en;msg.className=ok?"ok":"no";say(en);foot.append(next(ok))}));
   const g=el("div","","grid");g.append(...btns);
-  screen(back(),head,c.listen?box(el("p","Écoute. Quel est ce mot ?"),el("button","🔊 Écouter","p",()=>say(en))):box(el("div",pic,"big"),el("p","Comment dit-on en anglais ?")),g,msg,foot);
-  if(c.listen)say(en);
+  screen(back(),head,c.type==1?box(el("p","Écoute. Quel est ce mot ?"),el("button","🔊 Écouter","p",()=>say(en))):box(el("div",pic,"big"),el("h2",fr),el("p","Comment dit-on en anglais ?")),g,msg,foot);
+  if(c.type==1)say(en);
  }else oral(c.p,head,msg,next);
 }
 function oral([en,fr],head,msg,next){
@@ -106,7 +114,7 @@ function oral([en,fr],head,msg,next){
    const r=new R();r.lang="en-GB";mic.disabled=true;msg.textContent="Je t’écoute…";msg.className="";
    const norm=t=>t.toLowerCase().replace(/[^a-z0-9 ]/g,"").split(" ");
    r.onresult=e=>{const heard=e.results[0][0].transcript,h=norm(heard),w=norm(en);
-    if(w.filter(x=>h.includes(x)).length/w.length>=.6)finish(true,"Bravo ! J’ai entendu : "+heard);
+    if(w.filter(x=>h.includes(x)).length/w.length>=.75)finish(true,"Bravo ! J’ai entendu : "+heard);
     else if(++tries>=3)self();else msg.textContent="J’ai entendu : "+heard+". Essaie encore."};
    r.onerror=()=>{msg.textContent="Micro indisponible.";self()};
    r.onend=()=>{mic.disabled=finished};r.start();
